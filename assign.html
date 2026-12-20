@@ -32,7 +32,8 @@
   .grid th, .grid td { border: 1px solid var(--line); padding: 6px 4px; }
   .grid .title { background: #dfe6f7; font-size: 16px; font-weight: 600; padding: 12px; }
   .grid .team { background: var(--cell); font-weight: 500; }
-  .grid .per { background: #eef0f5; font-weight: 700; width: 56px; white-space: nowrap; }
+  .grid .per { background: #eef0f5; font-weight: 700; width: 92px; white-space: nowrap; }
+  small.time { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-top: 2px; }
   .grid .prog { background: var(--cell); font-size: 16px; font-weight: 700; padding: 14px 4px; line-height: 1.45; }
   .grid .place { background: var(--cell); font-weight: 700; }
   .grid .tch { background: #fff; font-weight: 700; font-size: 15px; }
@@ -46,9 +47,10 @@
   .card h3 { margin: 0 0 8px; font-size: 16px; display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
   .card h3 small { font-size: 12px; font-weight: 600; }
   .card ol { margin: 0; padding: 0; list-style: none; }
-  .card li { display: grid; grid-template-columns: 44px 1fr; gap: 6px; padding: 5px 0; border-top: 1px solid #eef0f5; font-size: 14px; line-height: 1.4; }
+  .card li { display: grid; grid-template-columns: 84px 1fr; gap: 6px; padding: 5px 0; border-top: 1px solid #eef0f5; font-size: 14px; line-height: 1.4; }
   .card li:first-child { border-top: none; }
-  .card li b.p { color: var(--muted); font-size: 13px; }
+  .card li b.p { color: var(--navy); font-size: 13px; }
+  .card li b.p small.time { font-size: 11px; margin-top: 0; }
   .card li .where { color: var(--muted); font-size: 13px; }
   .tag { display: inline-block; font-size: 11px; font-weight: 700; padding: 1px 6px; border-radius: 6px; color: #fff; margin-right: 4px; vertical-align: 1px; }
   .t-mind { background: var(--mind); } .t-math { background: var(--math); } .t-talk { background: var(--talk); }
@@ -111,7 +113,8 @@ const SLOTS = [
 // 편성표
 const g = document.getElementById("grid");
 let html = `<tr><th class="title" colspan="10">12.24.(목) 오전 로테이션 교사 편성</th></tr>`;
-const per = n => `${n}교시`;
+const TIMES = ["9:00~10:00", "10:20~11:20", "11:40~12:40"];
+const per = n => `${n}교시<small class="time">${TIMES[n - 1]}</small>`;
 SLOTS.forEach((slot, i) => {
   if (i > 0) html += `<tr class="gap"><td colspan="10"></td></tr>`;
   html += `<tr><th class="per" rowspan="4">${per(i + 1)}</th>` +
