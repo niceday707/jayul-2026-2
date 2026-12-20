@@ -102,9 +102,9 @@ const SLOTS = [
     { p: "talk", places: ["대회의실"], tch: ["박성화"] } ],
   [ { p: "math", places: ["3층홈베", "4층홈베", "수학실"], tch: ["박채린", "박주엘", "정동민"] },
     { p: "talk", places: ["대회의실"], tch: ["박성화"] },
-    { p: "mind", places: ["음악실", "나래품", "별관1층"], tch: ["곽찬영", "김규리", "정종학"] } ],
+    { p: "mind", places: ["음악실", "나래품", "별관1층"], tch: ["홍수린", "김규리", "정종학"] } ],
   [ { p: "talk", places: ["대회의실"], tch: ["박성화"] },
-    { p: "mind", places: ["음악실", "나래품", "별관1층"], tch: ["홍수린", "심훈식", "배선애"] },
+    { p: "mind", places: ["음악실", "나래품", "별관1층"], tch: ["곽찬영", "심훈식", "배선애"] },
     { p: "math", places: ["3층홈베", "4층홈베", "수학실"], tch: ["박채린", "박주엘", "정동민"] } ]
 ];
 
@@ -140,7 +140,7 @@ document.getElementById("teamCards").innerHTML = GROUPS.flat().map(team =>
   `</ol></div>`).join("");
 
 // 선생님별
-const order = ["박채린", "박주엘", "정동민", "박성화", "이혁", "배성철", "문환욱", "곽찬영", "김규리", "정종학", "홍수린", "심훈식", "배선애"];
+const order = ["박채린", "박주엘", "정동민", "박성화", "이혁", "배성철", "문환욱", "홍수린", "김규리", "정종학", "곽찬영", "심훈식", "배선애"];
 document.getElementById("teacherCards").innerHTML = order.map(name => {
   const rows = teachers[name].sort((a, b) => a.i - b.i);
   return `<div class="card"><h3>${name} <small class="c-${PROG[rows[0].p].cls}">${PROG[rows[0].p].name}</small></h3><ol>` +
